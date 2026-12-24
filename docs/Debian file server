@@ -1,1 +1,49 @@
+This project is a setup of debian file server and connecting it with Windows AD
 
+Resources used
+ - Samba - Windows compatible file sharing
+ - Proxmox VE - virtualization
+ -Debian - file server operating system
+ - AD - centralized user auth
+ -SMB - file sharing protocol
+
+
+ Goal
+ To gain experience with Linux server administration, Windows Server integration , Active Directory, file permissions, networking and enterprise file services.
+ 
+ Objectives
+ - Proxmox networking
+ - Domain Controller connectivity
+ - DNS configuration
+ - Kerberos and Samaba installation
+ - Active Directory domain joining
+ - Shared folders and permissions
+
+ Choice between Debian VM over Debian inside LXC Container
+ Decided to run debian inside a VM because of the following:
+  - wanted a seprate kernel and something with strong boundaries
+  - supports live node migration
+
+  Simple Architecture layout 
+
+                        Windows Server - Domain controller (AD/DNS/User Accounts/Security Groups
+                                    |    
+                                    | Domain auth (2-way)
+                                    |
+                     Debian server - Samba File Server (SMB Shares/ Storage/ File permisssions)
+
+Steps of the project
+- Configure debian DNS and hostname and to use the Windows DNS
+- Install Kerberos,Samba and Winbind
+- Join debian to AD
+- Create shared folders and permissions
+- Test access from Windows domain users
+
+How its working
+- Debian usnig Windows server's DNS service. This facilitate AD integration.
+- Samba is domain member server, with Winbind for domain identity resolution and auth.
+
+Lessons learnt
+- Kerberos auth require debian and Windows servers to have closely syn clocks.
+- 
+                                    
