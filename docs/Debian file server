@@ -44,6 +44,11 @@ How its working
 - Samba is domain member server, with Winbind for domain identity resolution and auth.
 
 Lessons learnt
-- Kerberos auth require debian and Windows servers to have closely syn clocks.
-- 
+- Kerberos auth require debian and Windows servers to have closely sync clocks.
+- Its good practice to make sure that that the samba smb.conf file is edited properly and without duplicates
+
+Verifications done
+Domain users : on debian i ran wbinfo -u 
+Domain groups : on debian i ran winfo -g
+Tested linux user resolution : getent passwd Administrator
                                     
